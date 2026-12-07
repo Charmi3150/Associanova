@@ -2582,21 +2582,7 @@ function closeMobileMore() {
 </script>
 <script>
 // ── THEMA SYSTEM ──
-const SEED_THEMAS=[
-  {naam:'Nova',bg:'#fdeadb',color:'#8A3A06',border:'#ef6c1a'},
-  {naam:'Informatief',bg:'#E4F0FB',color:'#0A4E8A',border:'#3A98E0'},
-  {naam:'AI & tech',bg:'#E8E4FF',color:'#2A008B',border:'#6040E0'},
-  {naam:'Tips',bg:'#E3F9EE',color:'#0D6640',border:'#2ECC71'},
-  {naam:'Events',bg:'#FFF3E0',color:'#BF4800',border:'#FF8A40'},
-  {naam:'Klantverhalen',bg:'#E8F4FF',color:'#004A8B',border:'#4A9FE0'},
-  {naam:'Team',bg:'#F5E0A0',color:'#5A3E00',border:'#C8950A'},
-  {naam:'BTS',bg:'#F8D0E8',color:'#7A003A',border:'#C82068'},
-  {naam:'Fun',bg:'#FEF0E4',color:'#8B3300',border:'#E07030'},
-  {naam:'Campagne',bg:'#E4F6F6',color:'#076060',border:'#1ABABA'},
-  {naam:'Reels/TikTok',bg:'#F8E4FF',color:'#5A007A',border:'#B040E0'},
-  {naam:'Poll',bg:'#D0F8F8',color:'#005A5A',border:'#20C8C8'},
-  {naam:'Doorlopend',bg:'#F0F0F0',color:'#404040',border:'#A0A0A0'},
-];
+const SEED_THEMAS=[]; // geen standaardthema's: zelf toevoegen via de knop Thema's
 const AUTO_PALETTES=[
   {bg:'#FDE8D0',color:'#7A2E00',border:'#E8702A'},
   {bg:'#D0F0E8',color:'#005A3A',border:'#20A87A'},
@@ -2609,7 +2595,7 @@ function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))&
 async function loadThemes() {
   try {
     let rows = await sb('themes?order=id.asc');
-    if (!rows.length) {
+    if (!rows.length && SEED_THEMAS.length) {
       const res = await sb('themes', {method:'POST', body:JSON.stringify(SEED_THEMAS)});
       rows = res.length ? res : SEED_THEMAS.map((t,i)=>({...t,id:i+1}));
     }
