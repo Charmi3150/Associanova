@@ -685,9 +685,7 @@ textarea.fi{min-height:70px;resize:vertical;}
 <a class="nav-item" data-tab="ideeen" onclick="showTab(this)">
 <i class="ti ti-bulb"></i><span>Ideeënbank</span>
 </a>
-<a class="nav-item" data-tab="tutorials" onclick="showTab(this)">
-<i class="ti ti-book"></i><span>Tutorials</span>
-</a>
+
 <a class="nav-item" data-tab="inspo" onclick="showTab(this)">
 <i class="ti ti-photo"></i><span>Post Inspo</span>
 </a>
@@ -909,7 +907,10 @@ textarea.fi{min-height:70px;resize:vertical;}
 <div class="cwv-em">Niets gepland</div>
 </div></div>
 <!-- MOBILE CALENDAR VIEW -->
-<div class="cal-mobile-view" id="cal-mobile-view"></div>
+<div class="cal-mobile-view" id="cal-mobile-view">
+<div class="cal-week-strip" id="cal-week-strip"></div>
+<div class="cal-day-detail" id="cal-day-detail"></div>
+</div>
 <div class="cal-legend">
 <span><span class="cleg-swatch" style="background:#dce8ff;border-left:2px solid #2d5ae0;"></span>Team</span>
 <span><span class="cleg-swatch" style="background:var(--pink-pale);border-left:2px solid var(--pink);"></span>Sofie</span>
@@ -1533,37 +1534,7 @@ textarea.fi{min-height:70px;resize:vertical;}
 <!-- ══ INHAAKKALENDER ══ -->
 
 <!-- ══ TUTORIALS ══ -->
-<section class="section" id="sec-tutorials">
-<div class="page-header">
-<button class="home-back-btn" onclick="goToTab('ideeen')" title="Terug naar Ideeënbank"><i class="ti ti-arrow-left"></i></button><h1 class="page-title">Tutorials &amp; Links</h1>
-<div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
-<button class="btn btn-secondary btn-sm" id="tut-bulk-btn" onclick="toggleBulkMode()"><i class="ti ti-checkbox"></i> Bulk</button>
-<button class="btn btn-secondary btn-sm" onclick="openSubPicker()"><i class="ti ti-folder-plus"></i> Subonderwerp</button>
-<button class="btn btn-secondary btn-sm" onclick="openCrossLinkForm()"><i class="ti ti-link"></i> Cross-link</button>
-<button class="btn btn-primary btn-sm" onclick="openTutForm('topic',null,null,null)"><i class="ti ti-plus"></i> Onderwerp</button>
-</div>
-</div>
-<div class="page-body">
-<button class="btn btn-pink tut-add-top" onclick="openTutForm('link',(window._tutViewTopic&amp;&amp;window._tutViewTopic!=='all')?window._tutViewTopic:null,null,null)"><i class="ti ti-plus"></i> Link toevoegen</button>
-<div class="tut-bulk-bar" id="tut-bulk-bar">
-<span id="tut-bulk-count" style="font-size:12px;font-weight:600;color:var(--ink);">0 links geselecteerd</span>
-<button class="btn btn-cobalt btn-sm" onclick="openBulkMove()"><i class="ti ti-arrows-right-left"></i> Verplaatsen</button>
-<button class="btn btn-secondary btn-sm" onclick="toggleBulkMode()">Annuleren</button>
-</div>
-<div class="tut-toolbar">
-<input class="tut-search-box" id="tut-srch" oninput="renderTutorials()" placeholder="Zoek in tutorials..." type="text"/>
-<button class="tut-sort-chip on" id="tut-sort-az" onclick="setTutSort('az')">A–Z</button>
-<button class="tut-sort-chip" id="tut-sort-za" onclick="setTutSort('za')">Z–A</button>
-<button class="tut-sort-chip" id="tut-sort-none" onclick="setTutSort('none')">Origineel</button>
-</div>
-<div class="tut-toolbar" id="tut-status-row">
-<button class="chip c-gebruikt" id="tsf-gebruikt" onclick="setTutStatus('gebruikt',this)"><i class="ti ti-check" style="font-size:10px"></i> Gebruikt</button>
-<button class="chip" id="tsf-content" onclick="setTutStatus('content',this)" style="color:var(--pink);border-color:var(--pink-lt);">📸 Content gemaakt</button>
-<button class="chip" id="tsf-shoot" onclick="setTutStatus('shoot',this)" style="color:#D4900A;border-color:#F0C040;">🎬 Te shooten</button>
-</div>
-<div class="tut-list" id="tut-list"></div>
-</div>
-</section>
+
 <!-- ══ INSTAGRAM POST INSPO ══ -->
 <section class="section" id="sec-inspo">
 <div class="page-header" style="flex-wrap:wrap;gap:10px;">
@@ -1786,7 +1757,7 @@ textarea.fi{min-height:70px;resize:vertical;}
 <div class="plan-tabs">
 <div class="plan-tab on" id="plan-tab-bank" onclick="switchPlanTab('bank')">Uit ideeënbank</div>
 <div class="plan-tab" id="plan-tab-manual" onclick="switchPlanTab('manual')">Manueel</div>
-<div class="plan-tab" id="plan-tab-tut" onclick="switchPlanTab('tut')">Uit tutorials</div>
+
 </div>
 <!-- Bank -->
 <div id="plan-section-bank">
@@ -1811,10 +1782,7 @@ textarea.fi{min-height:70px;resize:vertical;}
 </div>
 </div>
 <!-- Tutorial -->
-<div id="plan-section-tut" style="display:none;">
-<p style="font-size:12px;color:#888;margin-bottom:8px;">Kies een tutorialonderwerp om toe te voegen aan de kalender.</p>
-<div class="plan-idea-list" id="plan-tut-list"></div>
-</div>
+
 <label class="fl" style="margin-top:10px;">Type</label>
 <select class="fi" id="plan-type">
 <option value="Post">Post</option>
@@ -2000,20 +1968,7 @@ textarea.fi{min-height:70px;resize:vertical;}
 <!-- HAAK FORM -->
 
 <!-- TUTORIAL MODAL -->
-<div class="modal-bg tut-modal-bg" id="tut-modal-bg" onclick="if(event.target===this)closeTutModal()">
-<div class="modal">
-<div class="modal-head">
-<div class="modal-title" id="tut-modal-title">Tutorial</div>
-<button class="modal-close" onclick="closeTutModal()">×</button>
-</div>
-<div id="tut-modal-body"></div>
-<div class="fbtnrow" style="margin-top:12px;">
-<button class="btn btn-primary" onclick="saveTutModal()"><i class="ti ti-check"></i> Opslaan</button>
-<button class="btn btn-secondary" onclick="closeTutModal()">Annuleren</button>
-<button class="btn btn-danger" id="tut-modal-del" onclick="tutModalDelete()" style="display:none;margin-left:auto;"><i class="ti ti-trash"></i> Verwijderen</button>
-</div>
-</div>
-</div>
+
 <!-- SUB PICKER -->
 <div class="modal-bg" id="sub-picker-bg" onclick="if(event.target===this)closeSubPicker()">
 <div class="modal">
@@ -2432,7 +2387,6 @@ async function loadAll() {
     if (!LOCAL_MODE) startAutoSync();
     // Eenmalig (gedeeld voor iedereen): tutorials ook als ideeën onder thema
     // "Tutorials" in de Ideeënbank zetten. Draait op de achtergrond.
-    migrateTutorialsIntoIdeeen();
   } catch(e) {
     console.error('Supabase fout, lokale fallback:', e);
     updateTeamBar('err');
@@ -2725,17 +2679,6 @@ function renderIdeeTiles() {
     <div class="idee-tile-label">Alle ideeën</div>
     <div class="idee-tile-count">${totalCount} idee${totalCount!==1?'ën':''}</div>
   </div>`;
-  // Tutorials als aparte tegel (opent het volledige Tutorials-scherm)
-  const tutCount = (typeof _tutData !== 'undefined' && Array.isArray(_tutData))
-    ? _tutData.reduce((a,t) => a + (t.links||[]).length + (t.subs||[]).reduce((b,sb) => b + (sb.links||[]).length, 0), 0) : 0;
-  html += `<div class="idee-tile idee-tile-tut" data-tutorials="1" role="button">
-    <div class="idee-tile-label">Tutorials</div>
-    <div class="idee-tile-count">${_tutLoaded ? tutCount + ' link' + (tutCount!==1?'s':'') : 'How-to’s &amp; tips'}</div>
-  </div>`;
-  if (!_tutLoaded && !window._tutTilePreload) {
-    window._tutTilePreload = true;
-    tutLoadFromDB().then(() => { if (document.getElementById('sec-ideeen')?.classList.contains('active')) renderIdeeTiles(); }).catch(()=>{});
-  }
   html += themes.map(t => {
     const data = themaByName(t);
     const bg = data?.bg || '#eee';
@@ -3550,7 +3493,7 @@ async function removeCalEntry(id, e) {
 // ── PLAN MODAL ──
 function switchPlanTab(tab) {
   planTab = tab;
-  ['bank','manual','tut'].forEach(t => {
+  ['bank','manual'].forEach(t => {
     document.getElementById('plan-section-'+t).style.display = t===tab?'':'none';
     document.getElementById('plan-tab-'+t).classList.toggle('on', t===tab);
   });
@@ -5877,9 +5820,7 @@ loadAll();
 <button class="mobile-nav-item" id="mn-feedpreview" onclick="mobileTab('feedpreview',this)">
 <i class="ti ti-grid-dots"></i><span>Feed</span>
 </button>
-<button class="mobile-nav-item" id="mn-tutorials" onclick="mobileTab('tutorials',this)">
-<i class="ti ti-book"></i><span>Tutorials</span>
-</button>
+
 <button class="mobile-nav-item" id="mn-more" onclick="openMobileMore()">
 <i class="ti ti-dots"></i><span>Meer</span>
 </button>
